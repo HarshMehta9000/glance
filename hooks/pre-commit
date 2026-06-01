@@ -1,0 +1,6 @@
+#!/bin/sh
+# glance pre-commit hook.
+# Copy this to .git/hooks/pre-commit and `chmod +x` it.
+# glance reviews your staged changes; exit 1 (a blocker) stops the commit.
+# To commit anyway despite a blocker, use `git commit --no-verify`.
+glance || exit 1

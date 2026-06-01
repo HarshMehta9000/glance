@@ -1,0 +1,10 @@
++++ b/app/checkout.py
+@@ -1,4 +1,8 @@
+ import utils
++from utils import calculate_total
+ 
+ def checkout(cart):
+-    return sum(item.price for item in cart)
++    # BUG: calculate_total in utils.py takes (items, tax_rate), two args.
++    # This calls it with one. glance should catch this via grounding.
++    return calculate_total(cart)

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>glance demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><span>&lt;&gt;</span> glance</a>
+      <nav aria-label="Primary">
+        <a href="#diff">Diff</a>
+        <a href="#findings">Findings</a>
+        <a href="#backend">Backend</a>
+      </nav>
+      <button data-run type="button">Run Go review</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="label">Go backend demo</p>
+          <h1>Watch the diff turn into a commit decision.</h1>
+          <p>
+            Paste or edit a unified diff. The Go backend parses what changed,
+            keeps unchanged context separate, applies glance's filtering rules,
+            and returns the exact state this UI renders.
+          </p>
+        </div>
+        <aside class="gate" data-gate>
+          <span>Commit gate</span>
+          <strong>Waiting</strong>
+          <p>Run the review to see whether the commit would pass.</p>
+        </aside>
+      </section>
+
+      <section class="reel" aria-label="Animated review preview">
+        <div class="reel-stage">
+          <div class="reel-card active" data-step="0"><b>1</b><span>Read staged diff</span></div>
+          <div class="reel-card" data-step="1"><b>2</b><span>Separate changed and unchanged lines</span></div>
+          <div class="reel-card" data-step="2"><b>3</b><span>Ground helper calls with local files</span></div>
+          <div class="reel-card" data-step="3"><b>4</b><span>Keep only the blocker</span></div>
+          <div class="reel-card" data-step="4"><b>5</b><span>Exit code becomes 1</span></div>
+        </div>
+        <div class="reel-copy" data-reel-copy>Starting preview...</div>
+      </section>
+
+      <section class="metrics">
+        <article><b data-stat="added">0</b><span>added</span></article>
+        <article><b data-stat="removed">0</b><span>removed</span></article>
+        <article><b data-stat="unchanged">0</b><span>unchanged</span></article>
+        <article><b data-stat="rawFindings">0</b><span>raw candidates</span></article>
+        <article><b data-stat="keptFindings">0</b><span>kept</span></article>
+      </section>
+
+      <section class="editor">
+        <div class="panel-head">
+          <div>
+            <strong>Editable diff input</strong>
+            <span>POST /api/review</span>
+          </div>
+          <button data-reset type="button">Reset sample</button>
+        </div>
+        <textarea data-input spellcheck="false"></textarea>
+      </section>
+
+      <section class="layout">
+        <article class="panel diff-panel" id="diff">
+          <div class="panel-head">
+            <div>
+              <strong>Diff mode</strong>
+              <span>See what changed and what stayed as context.</span>
+            </div>
+            <div class="filters">
+              <button class="active" data-filter="all" type="button">All</button>
+              <button data-filter="changed" type="button">Changed</button>
+              <button data-filter="unchanged" type="button">Unchanged</button>
+              <button data-filter="findings" type="button">Findings</button>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i class="add"></i> added</span>
+            <span><i class="remove"></i> removed</span>
+            <span><i class="same"></i> unchanged</span>
+            <span><i class="hit"></i> finding line</span>
+          </div>
+          <div class="diff-list" data-diff></div>
+        </article>
+
+        <aside class="panel" id="findings">
+          <div class="panel-head">
+            <div>
+              <strong>Findings</strong>
+              <span>Click a finding to jump to the diff line.</span>
+            </div>
+          </div>
+          <div class="explain">
+            <b>Why only one finding?</b>
+            <p>Confidence below 0.6 is hidden. When a blocker exists, nits are hidden too, so the commit message stays focused.</p>
+          </div>
+          <div data-findings class="findings"></div>
+          <details>
+            <summary>Raw model candidates before filtering</summary>
+            <div data-raw class="raw"></div>
+          </details>
+        </aside>
+      </section>
+
+      <section class="layout lower">
+        <article class="panel" id="backend">
+          <div class="panel-head">
+            <div>
+              <strong>Go backend terminal result</strong>
+              <span>Generated from the kept finding.</span>
+            </div>
+          </div>
+          <pre><code data-terminal></code></pre>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <strong>Grounding file</strong>
+              <span>Local source used as evidence.</span>
+            </div>
+          </div>
+          <pre><code data-grounding></code></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+# Binaries
+/glance
+*.exe
+*.log
+# Go
+/vendor/
+.gocache/
+# Local env, never commit your API key
+.env

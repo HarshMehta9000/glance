@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 360" font-family="-apple-system,Segoe UI,Roboto,sans-serif" role="img">
+<title>glance architecture pipeline</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="40" y="40" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="100" y="64" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">Staged diff</text>
+<text x="100" y="82" text-anchor="middle" font-size="12" fill="#5F5E5A">git.go</text>
+<rect x="190" y="40" width="130" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="255" y="64" text-anchor="middle" font-size="14" font-weight="500" fill="#04342C">Local grounding</text>
+<text x="255" y="82" text-anchor="middle" font-size="12" fill="#0F6E56">ground.go</text>
+<rect x="350" y="40" width="120" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="410" y="64" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">One LLM call</text>
+<text x="410" y="82" text-anchor="middle" font-size="12" fill="#5F5E5A">llm.go</text>
+<rect x="500" y="40" width="140" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="570" y="64" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">Filter &amp; rank</text>
+<text x="570" y="82" text-anchor="middle" font-size="12" fill="#5F5E5A">render.go</text>
+<line x1="160" y1="68" x2="188" y2="68" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="320" y1="68" x2="348" y2="68" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="470" y1="68" x2="498" y2="68" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="255" y="120" text-anchor="middle" font-size="12" fill="#5F5E5A">reads real local files</text>
+<line x1="255" y1="128" x2="255" y2="150" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="160" y="150" width="190" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="255" y="176" text-anchor="middle" font-size="12" fill="#04342C">the diff alone can't catch this</text>
+<line x1="570" y1="96" x2="570" y2="230" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="570" y="218" text-anchor="middle" font-size="14" font-weight="500" fill="#2C2C2A">Print + exit code</text>
+<rect x="430" y="250" width="210" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="535" y="274" text-anchor="middle" font-size="14" font-weight="500" fill="#501313">Blocker found</text>
+<text x="535" y="292" text-anchor="middle" font-size="12" fill="#A32D2D">exit 1: commit stopped</text>
+<rect x="40" y="250" width="210" height="56" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1"/>
+<text x="145" y="274" text-anchor="middle" font-size="14" font-weight="500" fill="#173404">Clean / nits only</text>
+<text x="145" y="292" text-anchor="middle" font-size="12" fill="#3B6D11">exit 0: commit proceeds</text>
+<line x1="500" y1="278" x2="380" y2="278" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="430" y1="262" x2="252" y2="262" stroke="#3B6D11" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

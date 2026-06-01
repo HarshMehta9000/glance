@@ -1,0 +1,34 @@
+diff --git a/app/checkout.py b/app/checkout.py
+index 8a1c3be..bb17f2a 100644
+--- a/app/checkout.py
++++ b/app/checkout.py
+@@ -1,16 +1,24 @@
+ import utils
++from utils import calculate_total
++from audit import record_checkout
+ 
+ def checkout(cart, user):
+-    subtotal = sum(item.price for item in cart)
+-    discount = user.discount_rate if user.is_member else 0
+-    total = subtotal * (1 - discount)
+-    return {
+-        "user_id": user.id,
+-        "total": total,
+-        "items": len(cart),
+-    }
++    if not cart:
++        return {"user_id": user.id, "total": 0, "items": 0}
++
++    # BUG: calculate_total in utils.py takes (items, tax_rate), two args.
++    # This calls it with one. glance should catch this via grounding.
++    total = calculate_total(cart)
++    record_checkout(user.id, total)
++    return {"user_id": user.id, "total": total, "items": len(cart)}
+ 
+ def receipt(order):
+     lines = [
+         f"User: {order['user_id']}",
+         f"Items: {order['items']}",
+         f"Total: ${order['total']:.2f}",
+     ]
+     return "\n".join(lines)
