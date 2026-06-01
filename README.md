@@ -169,6 +169,12 @@ go test ./...
 
 Run `go run . --demo-server` and open `http://127.0.0.1:5192/demo/` for a clickable walkthrough backed by the Go binary. It uses the richer checkout bug from `testdata/complex.diff`, so it does not need an API key or a staged commit.
 
+![glance demo overview](docs/demo-overview.png)
+
+The demo shows the commit gate, animated review steps, editable diff input, changed/unchanged filters, kept findings, raw candidates, terminal output, and local grounding evidence.
+
+![glance demo diff and grounding panels](docs/demo-detail.png)
+
 ## License
 
 MIT, 2026 [Harsh Mehta](https://github.com/HarshMehta9000)
